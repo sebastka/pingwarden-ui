@@ -15,7 +15,7 @@
 #
 # Images are pinned by digest (multi-arch index); Dependabot keeps them up to date.
 
-FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:a0b6cf831b188e2a756f8632d605e9368c7f201c8cd2e5b44252f07daf562eca AS build
+FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:a28124bf590dfa9abfd2332f7f53da461491d2768e32c05e23424e6263246ab5 AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
@@ -23,12 +23,12 @@ COPY tsconfig.json tsconfig.server.json tsconfig.web.json vite.config.ts ./
 COPY src ./src
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:a0b6cf831b188e2a756f8632d605e9368c7f201c8cd2e5b44252f07daf562eca AS prod-deps
+FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:a28124bf590dfa9abfd2332f7f53da461491d2768e32c05e23424e6263246ab5 AS prod-deps
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
-FROM dhi.io/node:26-alpine@sha256:ded463c1f3ff7e02c4f74092d4800e3c015958c88bc43f93c7c518a52a9534ab AS runtime
+FROM dhi.io/node:26-alpine@sha256:d92ae99bcfd7913fb3203e847bbd23e6178e265a89d36834061d2a81414c0b96 AS runtime
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="pingwarden-ui" \
       org.opencontainers.image.description="Dashboard for Pingwarden" \
